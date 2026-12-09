@@ -1,5 +1,5 @@
 - name: create mongodb server
-  hosta: mongodb
-  beacome:  yes
+  hosts: mongodb
+  become: yes
   tasks:
   - name: 
