@@ -59,7 +59,11 @@
      loop: "{{ instances }}"
      when: action == "delete"
 
-    
-
-
-      
+   - name: delete ec2 instance
+     amazon.aws.ec2_instance:
+      name: "roboshop-{{ item }}"
+      state: absent
+      wait: false # required while creating coz to get the publicip address we need to wait for the instance to be up and running but while deleting we don't need to wait for the instance to be terminated
+      region: us-east-1
+     loop: "{{ instances }}"
+     when: action == "delete"
