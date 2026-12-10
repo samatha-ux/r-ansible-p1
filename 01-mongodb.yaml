@@ -7,6 +7,17 @@
       src: mongodb.repo
       dest: /etc/yum.repos.d/mongodb.repo
 
-   - name: test the inventory variable
-     debug: 
-       msg: "{{ app_name }}"
+  #  - name: test the inventory variable
+  #    debug: 
+  #      msg: "{{ app_name }}"
+
+   - name: install mongodb
+     package: #module name for installing packages
+      name: mongodb-org
+      state: present
+
+   - name: start mongodb service
+     service: #module name for starting services
+      name: mongod
+      state: started
+      enabled: yes
