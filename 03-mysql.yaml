@@ -14,7 +14,7 @@
     service:
      name: mysqld
      state: restarted
-     ebanled: yes
+     enabled: yes
 
 # - name: setup mysql root password
 #   ansible.mysql.mysql_user :
