@@ -13,7 +13,7 @@
   - name: enable and start mysql
     service:
      name: mysqld
-     state: started
+     state: restarted
      ebanled: yes
 
 # - name: setup mysql root password
