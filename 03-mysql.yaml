@@ -10,7 +10,7 @@
      name: mysql-server
      state: present
     
-  - name: enable and start mqsql
+  - name: enable and start mysql
     service:
      name: mysqld
      state: started
