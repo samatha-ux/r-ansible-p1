@@ -6,3 +6,7 @@
      copy: #module name for copying files
       src: mongodb.repo
       dest: /etc/yum.repos.d/mongodb.repo
+
+   - name: test the inventory variable
+     debug: 
+     msg: "{{ app_name }}"
