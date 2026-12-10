@@ -21,3 +21,9 @@
       name: mongod
       state: started
       enabled: yes
+
+   - name: allow remote connections to mongodb
+     replace: #module name for replacing text in files
+      path: /etc/mongod.conf
+      regexp: '127.0.0.1'
+      replace: '0.0.0.0'
