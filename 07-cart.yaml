@@ -47,7 +47,7 @@
      community.general.npm: 
       path: /app
 
-   - name: copy ctalogue service
+   - name: copy cart service
      template:
       src: cart.service.j2
       dest: /etc/systemd/system/cart.service
