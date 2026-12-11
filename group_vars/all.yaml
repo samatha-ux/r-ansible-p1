@@ -3,3 +3,9 @@ ansible_password: DevOps321
 mysql_root_password: RoboShop@1
 mongodb_host: mongodb.daws92.store
 redis_host: redis.daws92.store
+catalogue_host: catalogue.daws92.store
+rabbitmq_host: rabbitmq.daws92.store
+user_host: user.daws92.store
+cart_host: cart.daws92.store
+shipping_host: shipping.daws92.store
+payment_host: payment.daws92.store
