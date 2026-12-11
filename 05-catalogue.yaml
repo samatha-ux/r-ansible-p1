@@ -9,7 +9,7 @@
      command: dnf module enable nodejs:24 -y
 
    - name: insatll nodejs
-     package:
+     dnf:
       name: nodejs
       state: present
          
