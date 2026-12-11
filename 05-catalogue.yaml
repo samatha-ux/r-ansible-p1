@@ -76,7 +76,7 @@
 
    - name: deamon reload
      systemd_service:
-      deamon-reload: true
+      deamon_reload: true
 
    - name: start and enable catalogue
      service:
