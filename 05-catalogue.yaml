@@ -70,9 +70,19 @@
      debug:
       msg: "{{product_count}}"
 
-  #  - name: load the product
-  #    shell: 
-  #    when: product
+   - name: load the product
+     shell: mongosh --host "{{mongodb_host}}" </app/db/master-data.js 
+     when: product_count.stdout | int == 0
+
+   - name: deamon reload
+     systemd_service:
+      deamon-reload: true
+
+   - name: start and enable catalogue
+     service:
+      name: catalogue
+      state: restarted
+      enabled: yes
 
 
 
