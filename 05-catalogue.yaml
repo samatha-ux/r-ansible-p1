@@ -2,5 +2,23 @@
   hosts: catalogue
   become: yes
   tasks:
-   - name:
-     
+   - name: disable default nodejs
+     command: dnf module disable nodejs -y
+
+   - name: enable nodejs 24
+     command: dnf module enable nodejs:24 -y
+
+   - name: insatll nodejs
+     package:
+      name: nodejs
+      state: present
+         
+   - name: create roboshop system user
+     user:
+      name: roboshop
+      create_home: false
+      home: /app
+      system: true
+      shell: /sbin/nologin
+      comment: "roboshop system user"
+    
