@@ -11,7 +11,7 @@
      dnf:
       name:
       - erlang
-      - rabbitmq-servers
+      - rabbitmq-server
       state: present
 
    - name: start and enable rabbitmq server
