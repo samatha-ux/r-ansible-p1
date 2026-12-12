@@ -69,13 +69,54 @@
       msg: "{{ mvn_deafult.stdout_lines }}"
     
        
-   - name: install dependencies
+   - name: build shipping
      command: mvn clean package
      args: 
       chdir: /app
     #  environment:
     #   JAVA_HOME: "{{ java25.stdout  | dirname | dirname }}"
     #   MAVEN_OPTS: "-Djdk.tls.namedGroups=\"x25519,secp256r1,secp384r1,secp521r1\""
+
+   - name: move shipping jar file
+     command: mv target/shipping.jar shipping.jar
+      args: # when we give command then will use arges means it will go that path
+       chdir: /app
+
+   - name: check cities data exist or not
+     ansible.builtin.shell: >
+      mysql -h "{{ mysql_host }}" -u root -p"{{ mysql_rootpassword }}" -N -B
+      -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = 'cities' AND table_name = 'cities';"
+     register: cities_count
+
+   - name: print cities_count
+     debug:
+      msg: "{{ cities_count.stdout }}"
+    
+   - name: load  cities data into mysql
+     shell: mysql -h "{{ mysql_host }}" -u root -p"{{ mysql_root_password }} < /app/db/master-data.sql
+     when : cities_count.rc != 0 or cities_count.stdout | int == 0
+
+   - name: crete app user in myaql
+     shell: mysql -h "{{ mysql_host }}" -u root -p"{{ mysql_rootpassword }} < /app/db/user-data.sql
+
+   - name: copy shipping service
+     template:
+        src: shipping.service.j2
+        dest: /etc/systemd/system/cart.service
+
+   - name: start and enable shipping
+      systemd_service:
+        name: shipping
+        state: restarted
+        enabled: true
+        daemon_reload: true
+
+
+
+
+
+
+     
 
 
 

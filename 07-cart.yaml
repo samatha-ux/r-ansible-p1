@@ -1,81 +1,66 @@
 - name: configure cart server
   hosts: cart
   become: yes
+  vars:
+    app_version: v3  # Update if using a different version or external vars file
   tasks:
-   - name: disable default nodejs
-     command: dnf module disable nodejs -y
+    - name: disable default nodejs
+      command: dnf module disable nodejs -y
 
-   - name: enable nodejs 24
-     command: dnf module enable nodejs:24 -y
+    - name: enable nodejs 24
+      command: dnf module enable nodejs:24 -y
 
-   - name: insatll nodejs
-     dnf:
-      name: nodejs
-      state: present
-         
-   - name: create roboshop system cart
-     user:
-      name: roboshop
-      create_home: false
-      home: /app
-      system: true
-      shell: /sbin/nologin
-      comment: "roboshop system cart"
+    - name: install nodejs
+      dnf:
+        name: nodejs
+        state: present
 
-   - name: remove existing app directory
-     file:
-      path: /app
-      state: absent
+    - name: create roboshop system user
+      user:
+        name: roboshop
+        create_home: false
+        home: /app
+        system: true
+        shell: /sbin/nologin
+        comment: "roboshop system user"
 
-   - name: create app directory
-     file:
-      path: /app
-      state: directory
+    - name: remove existing app directory
+      file:
+        path: /app
+        state: absent
 
-   - name: download cart application
-     get_url:
-      url:  https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/cart-{{ app_version }}.zip
-      dest: /tmp/cart.zip
-    
-   - name: unzip the application
-     unarchive:
-      src: /tmp/cart.zip
-      dest: /app
-      remote_src: yes
+    - name: create app directory
+      file:
+        path: /app
+        state: directory
+        owner: roboshop
+        group: roboshop
 
-   - name: install dependencies
-     community.general.npm: 
-      path: /app
+    - name: download cart application
+      get_url:
+        url: https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/cart-{{ app_version }}.zip
+        dest: /tmp/cart.zip
 
-   - name: copy cart service
-     template:
-      src: cart.service.j2
-      dest: /etc/systemd/system/cart.service
-        
-   - name: copy mongodb repo
-     copy:
-      src: mongodb.repo
-      dest: /etc/yum.repos.d/mongo.repo
-         
-   - name: install mongodb client
-     dnf:
-      name: mongodb-mongosh
-      state: present
+    - name: unzip the application
+      unarchive:
+        src: /tmp/cart.zip
+        dest: /app
+        remote_src: yes
+        owner: roboshop
+        group: roboshop
 
-   - name: daemon reload
-     systemd_service:
-      daemon_reload: true
+    - name: install dependencies
+      community.general.npm:
+        path: /app
 
-   - name: start and enable cart
-     service:
-      name: cart
-      state: restarted
-      enabled: yes
+    - name: copy cart service
+      template:
+        src: cart.service.j2
+        dest: /etc/systemd/system/cart.service
 
-   
-
-
-
-    
-
-    
+    - name: start and enable cart
+      systemd_service:
+        name: cart
+        state: restarted
+        enabled: true
+        daemon_reload: true
