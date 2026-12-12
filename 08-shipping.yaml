@@ -96,8 +96,8 @@
      shell: mysql -h "{{ mysql_host }}" -u root -p"{{ mysql_root_password }} < /app/db/master-data.sql
      when : cities_count.rc != 0 or cities_count.stdout | int == 0
 
-   - name: crete app user in myaql
-     shell: mysql -h "{{ mysql_host }}" -u root -p"{{ mysql_rootpassword }} < /app/db/user-data.sql
+   - name: load cities data into mysql
+     shell: 'mysql -h "{{ mysql_host }}" -u root -p"{{ mysql_root_password }}" < /app/db/master-data.sql'
 
    - name: copy shipping service
      template:
