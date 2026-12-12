@@ -64,7 +64,7 @@
       chdir: /app
      register: mvn_deafult  
 
-   - name: print mvn version without JAVE_HOME
+   - name: print mvn version without JAVA_HOME
      debug: 
       msg: "{{ mvn_default.stdout-lines }}"
     
