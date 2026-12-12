@@ -66,7 +66,7 @@
 
    - name: print mvn version without JAVA_HOME
      debug: 
-      msg: "{{ mvn_deafult.stdout-lines }}"
+      msg: "{{ mvn_deafult.stdout_lines }}"
     
        
    - name: install dependencies
