@@ -1,0 +1,83 @@
+- name: configure shipping server
+  hosts: shipping
+  becoame: yes
+  tasks:
+   - name: enable maven 3.9
+     command: dnf module enable maven:3.9 -y
+   - name: install maven and java25
+     dnf: 
+      name: 
+      - maven
+      - java-25-openjdk-devel 
+      - maven-openjdk25
+      state: present
+
+  #  - name: find java25 path
+  #    shell: readlink -f $(ls /usr/lib/jvm/java-25-openjdk*/bin/java) | head -1 )
+  #    register: java25
+    
+  #  - name: print the output
+  #    debug: 
+  #     msg: "{{ java25 }}"
+      
+  #  - name: make java25 as default
+  #    command: alternatives --config java {{ java25.stdout }}
+
+  #  - name: set JAVA_HOME
+  #    copy: #
+  #     content: "export JAVA_HOME={{ java25.stdout  | dirname | dirname }}"
+  #     dest: /etc/profile.d/java.sh 
+
+   - name: create roboshop system user
+     user:
+      name: roboshop
+      create_home: false
+      home: /app
+      system: true
+      shell: /sbin/nologin
+      comment: "roboshop system user"
+
+   - name: remove existing app directory
+     file:
+      path: /app
+      state: absent
+
+   - name: create app directory
+     file:
+      path: /app
+      state: directory
+
+   - name: download shipping application
+     get_url:
+      url: https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/shipping-v4.zip
+      dest: /tmp/shipping.zip
+    
+   - name: unzip the shipping
+     unarchive:
+      src: /tmp/shipping.zip
+      dest: /app
+      remote_src: yes
+
+   - name: mvn version without JAVA_HOME
+     command: mvn --version
+     args: 
+      chdir: /app
+     register: mvn_deafult  
+
+   - name: print mvn version without JAVE_HOME
+     debug: 
+      msg: "{{ mvn_default.stdout-lines }}"
+    
+       
+   - name: install dependencies
+     command: mvn clean package
+     args: 
+      chdir: /app
+    #  environment:
+    #   JAVA_HOME: "{{ java25.stdout  | dirname | dirname }}"
+    #   MAVEN_OPTS: "-Djdk.tls.namedGroups=\"x25519,secp256r1,secp384r1,secp521r1\""
+
+
+
+
+     
