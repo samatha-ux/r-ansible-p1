@@ -11,3 +11,4 @@ shipping_host: shipping.daws92.store
 payment_host: payment.daws92.store
 shipping_db_user: shipping
 shipping_db_password: RoboShop@1
+mysql_host: mysql.daws92.store
