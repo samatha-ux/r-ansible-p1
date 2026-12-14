@@ -10,6 +10,7 @@
       - maven
       - java-25-openjdk-devel 
       - maven-openjdk25
+      - mysql
       state: present
 
   #  - name: find java25 path
@@ -83,7 +84,7 @@
        chdir: /app
 
    - name: check cities data exist or not
-     ansible.builtin.shell: >
+     ansible.builtin.shell: 
       mysql -h "{{ mysql_host }}" -u root -p"{{ mysql_root_password }}" -N -B
       -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = 'cities' AND table_name = 'cities';"
      register: cities_count
