@@ -30,7 +30,7 @@
 
    - name: download  application
      get_url:
-       url: https://githubusercontent.com
+       url: https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/payment-v4.zip
        dest: /tmp/payment.zip
     
    - name: unzip the payment
