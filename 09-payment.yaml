@@ -30,7 +30,7 @@
 
    - name: download  application
      get_url:
-       url: https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/payment-v4.zip
+       url: https://githubusercontent.com
        dest: /tmp/payment.zip
     
    - name: unzip the payment
@@ -41,9 +41,9 @@
     
    - name: Install bottle into the specified (virtualenv), using Python 3.13
      ansible.builtin.pip:
-     requirements: /app/requirements.txt
-     virtualenv: /app/.venv
-     virtualenv_command: python3.14 -m venv
+       requirements: /app/requirements.txt
+       virtualenv: /app/.venv
+       virtualenv_command: python3.14 -m venv
 
    - name: copy payment service
      template:
@@ -56,6 +56,3 @@
        state: restarted
        enabled: true
        daemon_reload: true
-  
-	
-     
