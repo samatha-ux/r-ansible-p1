@@ -48,7 +48,7 @@
 
    - name: copy roboshop config
      template:
-       src: roboshop.service.j2
+       src: roboshop.conf.j2
        dest: /etc/ngnix/deafult.d/roboshop.conf
 
    - name: restart frontend
