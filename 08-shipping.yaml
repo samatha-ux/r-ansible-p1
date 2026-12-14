@@ -87,6 +87,7 @@
       mysql -h "{{ mysql_host }}" -u root -p"{{ mysql_root_password }}" -N -B
       -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = 'cities' AND table_name = 'cities';"
      register: cities_count
+     ingnore_errors: true
      tags: 
      - mysql
 
