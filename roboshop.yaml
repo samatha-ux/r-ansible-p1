@@ -86,9 +86,7 @@
       zone: "{{ domain_name }}"
       record: "{{ domain_name }}"
       type: A
-     loop: "{{ instances }}"   # Keep your existing loop variable here
-     when: action == "delete" and item.item == "frontend"
-
+     when: action == "delete"
 
    - name: delete ec2 instance
      amazon.aws.ec2_instance:
