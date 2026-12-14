@@ -38,3 +38,24 @@
        src: /tmp/payment.zip
        dest: /app
        remote_src: yes
+    
+   - name: Install bottle into the specified (virtualenv), using Python 3.13
+     ansible.builtin.pip:
+     requirements: /app/requirements.txt
+     virtualenv: /app/.venv
+     virtualenv_command: python3.14 -m venv
+
+   - name: copy payment service
+     template:
+       src: payment.service.j2
+       dest: /etc/systemd/system/payment.service
+    
+   - name: start and enable payment
+     systemd_service:
+       name: payment
+       state: restarted
+       enabled: true
+       daemon_reload: true
+     
+	
+     

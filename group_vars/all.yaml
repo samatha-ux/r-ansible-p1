@@ -13,3 +13,5 @@ shipping_db_user: shipping
 shipping_db_password: RoboShop@1
 mysql_host: mysql.daws92.store
 # app_version: v4
+rabbitmq_user: roboshop
+rabbitmq_password: roboshop123
