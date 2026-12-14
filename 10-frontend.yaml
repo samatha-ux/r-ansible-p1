@@ -45,3 +45,14 @@
        src: /tmp/frontend.zip
        dest: /usr/share/nginx/html/
        remote_src: yes
+
+   - name: copy roboshop config
+     template:
+       src: roboshop.service.j2
+       dest: /etc/ngnix/deafult.d/roboshop.conf
+
+   - name: restart frontend
+     service:
+      name: nginx 
+      state: restarted
+    
